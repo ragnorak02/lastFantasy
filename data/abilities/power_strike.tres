@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Power Strike"
+action_type = 4
+target_type = 0
+mp_cost = 5
+power = 20
+speed_cost = 15
+description = "A powerful physical strike with extra force."

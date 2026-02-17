@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enemy_name = "Slime"
+max_hp = 35
+atk = 8
+def_stat = 3
+mdef = 6
+agi = 6
+color = Color(0.2, 0.6, 0.8, 1)
+sprite_path = ""
+exp_reward = 5
+gold_reward = 3

@@ -1,0 +1,99 @@
+{
+  "gameId": "lastFantasy",
+  "achievements": [
+    {
+      "id": "first_victory",
+      "name": "First Victory",
+      "description": "Win your first battle.",
+      "points": 10,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "full_party",
+      "name": "Full Party",
+      "description": "Enter battle with all 4 party members alive.",
+      "points": 10,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "warrior_spirit",
+      "name": "Warrior Spirit",
+      "description": "Deal 100 total damage in a single battle.",
+      "points": 15,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "iron_defense",
+      "name": "Iron Defense",
+      "description": "Use Defend with every party member in one round.",
+      "points": 15,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "healer_touch",
+      "name": "Healer's Touch",
+      "description": "Heal a party member back to full HP.",
+      "points": 20,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "dark_knight_slayer",
+      "name": "Dark Knight Slayer",
+      "description": "Defeat the Dark Knight enemy.",
+      "points": 30,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "flawless_battle",
+      "name": "Flawless Battle",
+      "description": "Win a battle without any party member taking damage.",
+      "points": 25,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "last_stand",
+      "name": "Last Stand",
+      "description": "Win a battle with only one party member alive.",
+      "points": 25,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "speed_demon",
+      "name": "Speed Demon",
+      "description": "Win a battle in 3 rounds or fewer.",
+      "points": 20,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    },
+    {
+      "id": "fallen_hero",
+      "name": "Fallen Hero",
+      "description": "Lose a battle for the first time.",
+      "points": 5,
+      "icon": "icon.svg",
+      "unlocked": false,
+      "unlockedAt": null
+    }
+  ],
+  "meta": {
+    "totalPointsEarned": 0,
+    "lastUpdated": "2026-02-17T00:00:00.000Z"
+  }
+}

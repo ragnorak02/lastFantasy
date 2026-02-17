@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/character_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+character_name = "Warrior"
+max_hp = 150
+max_mp = 10
+atk = 22
+def_stat = 18
+matk = 5
+mdef = 8
+agi = 10
+color = Color(0.8, 0.2, 0.2, 1)
+sprite_path = ""

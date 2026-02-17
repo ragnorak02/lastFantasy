@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+enemy_name = "Goblin"
+max_hp = 45
+atk = 12
+def_stat = 5
+mdef = 4
+agi = 14
+color = Color(0.4, 0.7, 0.2, 1)
+sprite_path = ""
+exp_reward = 8
+gold_reward = 5

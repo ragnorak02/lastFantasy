@@ -1,0 +1,19 @@
+{
+  "id": "lastFantasy",
+  "title": "Last Fantasy",
+  "engine": "Godot 4.6",
+  "genre": "Turn-Based JRPG",
+  "description": "2D turn-based JRPG battle prototype inspired by Final Fantasy VI. Features a 4-member party vs enemy encounters with command-based combat, agility-sorted turn execution, and a dark fantasy UI.",
+  "status": "prototype",
+  "version": "0.1.0",
+  "launch": {
+    "type": "godot",
+    "scene": "src/scenes/battle_scene.tscn"
+  },
+  "tests": {
+    "runner": "tests/run-tests.bat"
+  },
+  "tags": ["jrpg", "turn-based", "battle", "2d", "prototype"],
+  "thumbnail": "",
+  "completionSource": "claude.md"
+}

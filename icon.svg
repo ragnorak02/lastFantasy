@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128">
+  <rect width="128" height="128" rx="16" fill="#1a1a2e"/>
+  <text x="64" y="52" font-family="serif" font-size="28" font-weight="bold" fill="#f0c850" text-anchor="middle">Last</text>
+  <text x="64" y="84" font-family="serif" font-size="28" font-weight="bold" fill="#f0c850" text-anchor="middle">Fantasy</text>
+  <path d="M54 96 L64 108 L74 96" stroke="#d4af37" stroke-width="2" fill="none"/>
+</svg>
