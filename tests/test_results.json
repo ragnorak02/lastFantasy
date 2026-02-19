@@ -1,0 +1,9 @@
+{
+  "gameId": "lastFantasy",
+  "status": "unknown",
+  "testsTotal": 0,
+  "testsPassed": 0,
+  "details": [],
+  "lastRunAt": null,
+  "notes": "Run tests/run-tests.bat to populate results"
+}

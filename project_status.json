@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "gameId": "lastfantasy",
+  "title": "Last Fantasy",
+  "lastUpdated": "2026-02-18T00:00:00Z",
+  "health": {
+    "progressPercent": 50,
+    "buildVersion": "0.2.0",
+    "assetStage": "placeholder_v1"
+  },
+  "tech": {
+    "engine": "Godot",
+    "engineVersion": "4.6",
+    "languages": ["GDScript"],
+    "graphicsType": "2D"
+  },
+  "features": {
+    "controllerSupport": "complete",
+    "achievementsSystem": "partial",
+    "testScripts": "partial",
+    "saveSystem": "missing",
+    "settingsMenu": "missing",
+    "audio": "missing",
+    "vfx": "partial"
+  },
+  "milestones": {
+    "firstGraphicsPass": true,
+    "controllerIntegration": true,
+    "coreGameplayLoop": true,
+    "verticalSlice": false,
+    "contentComplete": false,
+    "productionReady": false
+  },
+  "testing": {
+    "testCommand": "tests/run-tests.bat",
+    "lastRunAt": null,
+    "status": "unknown",
+    "notes": "Partial test coverage for battle system"
+  },
+  "links": {
+    "repo": null,
+    "launcherId": "lastfantasy"
+  }
+}

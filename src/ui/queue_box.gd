@@ -1,22 +1,22 @@
 class_name QueueBox
 extends PanelContainer
 
-# Top-right queue display showing turn order as colored portrait squares.
+# Top-right queue display showing turn order as compact cards.
+# Each card: [Portrait 40x40] [Command + Target] [Speed value]
 # Enemy actions appear as soon as they decide. Party slots fill in as player picks.
 # Current executing actor gets a red highlight border.
 
 var entries_container: VBoxContainer = null
 var round_label: Label = null
-var entry_nodes: Array = [] # Array of Control nodes representing each slot
+var entry_nodes: Array = [] # Array of Dictionary nodes representing each slot
 var current_highlight_index: int = -1
 var current_round: int = 0
 
-const PORTRAIT_SIZE: float = 48.0
+const PORTRAIT_SIZE: float = 40.0
 const PORTRAIT_GAP: int = 3
 const HIGHLIGHT_COLOR: Color = Color(0.9, 0.15, 0.15, 1.0)
 const PARTY_BORDER_COLOR: Color = Color(0.3, 0.7, 1.0, 0.7)
 const ENEMY_BORDER_COLOR: Color = Color(1.0, 0.35, 0.35, 0.7)
-const PENDING_COLOR: Color = Color(0.2, 0.18, 0.25, 0.6)
 
 func _init() -> void:
 	var style := StyleBoxFlat.new()
@@ -55,7 +55,7 @@ func _build_ui() -> void:
 	sep.add_theme_stylebox_override("separator", StyleBoxLine.new())
 	vbox.add_child(sep)
 
-	# Container for portrait entries
+	# Container for card entries
 	entries_container = VBoxContainer.new()
 	entries_container.add_theme_constant_override("separation", PORTRAIT_GAP)
 	vbox.add_child(entries_container)
@@ -67,7 +67,6 @@ func _on_queue_updated(sorted_actions: Array, exec_index: int, rnd: int) -> void
 	_rebuild_entries(sorted_actions, exec_index)
 
 func _on_queue_highlight(unit: Node) -> void:
-	# Highlight the entry for this unit
 	for i in entry_nodes.size():
 		var entry: Dictionary = entry_nodes[i]
 		if entry["unit"] == unit:
@@ -76,7 +75,6 @@ func _on_queue_highlight(unit: Node) -> void:
 			_set_entry_highlight(entry, false)
 
 func _on_battle_ended(_result: int) -> void:
-	# Clear highlight
 	for entry in entry_nodes:
 		_set_entry_highlight(entry, false)
 
@@ -97,7 +95,7 @@ func _create_entry(unit: BattleUnit, action: Dictionary, is_current: bool) -> Di
 	var hbox := HBoxContainer.new()
 	hbox.add_theme_constant_override("separation", 6)
 
-	# Portrait (colored square matching unit color)
+	# Portrait (colored square matching unit color, 40x40)
 	var portrait_wrapper := Control.new()
 	portrait_wrapper.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
 
@@ -107,12 +105,20 @@ func _create_entry(unit: BattleUnit, action: Dictionary, is_current: bool) -> Di
 
 	if unit.is_dead:
 		portrait.color = Color(0.2, 0.18, 0.16, 0.4)
-	elif unit.sprite_rect:
-		portrait.color = unit.sprite_rect.color
 	else:
-		portrait.color = PENDING_COLOR
+		portrait.color = unit.unit_color
 
 	portrait_wrapper.add_child(portrait)
+
+	# Initial letter overlay
+	var initial := Label.new()
+	initial.text = unit.get_display_name().left(2)
+	initial.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	initial.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	initial.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
+	initial.add_theme_font_size_override("font_size", 14)
+	initial.add_theme_color_override("font_color", Color(1, 1, 1, 0.45))
+	portrait_wrapper.add_child(initial)
 
 	# Border around portrait
 	var border := ReferenceRect.new()
@@ -136,42 +142,48 @@ func _create_entry(unit: BattleUnit, action: Dictionary, is_current: bool) -> Di
 
 	hbox.add_child(portrait_wrapper)
 
-	# Name + action label stacked
+	# Info column: command name + target name
 	var info := VBoxContainer.new()
 	info.add_theme_constant_override("separation", 0)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-	var name_lbl := Label.new()
-	name_lbl.text = unit.get_display_name()
-	name_lbl.add_theme_font_size_override("font_size", 11)
+	var command_lbl := Label.new()
+	command_lbl.text = _get_command_label(action)
+	command_lbl.add_theme_font_size_override("font_size", 11)
 	if unit.unit_side == EnumsClass.UnitSide.PARTY:
-		name_lbl.add_theme_color_override("font_color", Color(0.5, 0.82, 1.0))
+		command_lbl.add_theme_color_override("font_color", Color(0.5, 0.82, 1.0))
 	else:
-		name_lbl.add_theme_color_override("font_color", Color(1.0, 0.5, 0.5))
-	info.add_child(name_lbl)
+		command_lbl.add_theme_color_override("font_color", Color(1.0, 0.5, 0.5))
+	info.add_child(command_lbl)
 
-	var action_lbl := Label.new()
-	action_lbl.text = _get_action_label(action)
-	action_lbl.add_theme_font_size_override("font_size", 9)
-	action_lbl.add_theme_color_override("font_color", Color(0.6, 0.58, 0.5))
-	info.add_child(action_lbl)
+	var target_lbl := Label.new()
+	target_lbl.text = _get_target_label(action)
+	target_lbl.add_theme_font_size_override("font_size", 9)
+	target_lbl.add_theme_color_override("font_color", Color(0.6, 0.58, 0.5))
+	info.add_child(target_lbl)
 
 	hbox.add_child(info)
 
-	# Buff indicator dots
-	var dots_container := HBoxContainer.new()
-	dots_container.add_theme_constant_override("separation", 2)
-	info.add_child(dots_container)
-	_add_buff_dots(dots_container, unit)
+	# Speed value (right-aligned)
+	var speed_val := _calc_speed(unit, action)
+	var speed_lbl := Label.new()
+	speed_lbl.text = str(speed_val)
+	speed_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	speed_lbl.custom_minimum_size = Vector2(28, PORTRAIT_SIZE)
+	speed_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	speed_lbl.add_theme_font_size_override("font_size", 14)
+	speed_lbl.add_theme_color_override("font_color", Color(0.94, 0.78, 0.31, 0.8))
+	hbox.add_child(speed_lbl)
 
 	return {
 		"container": hbox,
 		"portrait": portrait,
 		"border": border,
 		"unit": unit,
-		"name_label": name_lbl,
+		"command_label": command_lbl,
 	}
 
-func _get_action_label(action: Dictionary) -> String:
+func _get_command_label(action: Dictionary) -> String:
 	var action_type: int = action["type"]
 	match action_type:
 		EnumsClass.ActionType.ATTACK:
@@ -190,25 +202,18 @@ func _get_action_label(action: Dictionary) -> String:
 			return "Item"
 	return "?"
 
-func _add_buff_dots(container: HBoxContainer, unit: BattleUnit) -> void:
-	if unit.is_powered_up:
-		var dot := ColorRect.new()
-		dot.custom_minimum_size = Vector2(8, 8)
-		dot.size = Vector2(8, 8)
-		dot.color = Color(0.9, 0.2, 0.2)
-		container.add_child(dot)
-	if unit.is_shielded:
-		var dot := ColorRect.new()
-		dot.custom_minimum_size = Vector2(8, 8)
-		dot.size = Vector2(8, 8)
-		dot.color = Color(0.3, 0.5, 1.0)
-		container.add_child(dot)
-	if unit.speed_bonus > 0:
-		var dot := ColorRect.new()
-		dot.custom_minimum_size = Vector2(8, 8)
-		dot.size = Vector2(8, 8)
-		dot.color = Color(0.9, 0.85, 0.2)
-		container.add_child(dot)
+func _get_target_label(action: Dictionary) -> String:
+	if action.has("target") and action["target"] != null:
+		var target: BattleUnit = action["target"]
+		return "\u2192 " + target.get_display_name()
+	var action_type: int = action["type"]
+	if action_type == EnumsClass.ActionType.DEFEND:
+		return "Self"
+	return ""
+
+func _calc_speed(unit: BattleUnit, action: Dictionary) -> int:
+	var speed_cost: int = action.get("speed_cost", 10)
+	return unit.agi + unit.speed_bonus - speed_cost
 
 func _set_entry_highlight(entry: Dictionary, highlighted: bool) -> void:
 	var border: ReferenceRect = entry["border"]

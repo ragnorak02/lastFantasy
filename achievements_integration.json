@@ -1,0 +1,97 @@
+{
+  "gameId": "lastFantasy",
+  "engineIntegration": {
+    "achievementManager": "src/autoloads/achievement_manager.gd",
+    "signalBus": "src/autoloads/events.gd",
+    "status": "partial"
+  },
+  "signals": {
+    "achievement_unlocked": {
+      "signal": "Events.achievement_unlocked",
+      "params": ["achievement_id: String"],
+      "emittedBy": "AchievementManager"
+    },
+    "enemy_defeated": {
+      "signal": "Events.enemy_defeated",
+      "params": ["enemy_name: String"],
+      "listenedBy": "AchievementManager"
+    },
+    "battle_won": {
+      "signal": "Events.battle_won",
+      "params": ["rounds: int"],
+      "listenedBy": "AchievementManager"
+    },
+    "battle_ended": {
+      "signal": "Events.battle_ended",
+      "params": ["result: int"],
+      "listenedBy": "AchievementManager"
+    }
+  },
+  "achievementMapping": [
+    {
+      "id": "first_victory",
+      "trigger": "battle_won",
+      "condition": "first battle_won signal received",
+      "implemented": false
+    },
+    {
+      "id": "full_party",
+      "trigger": "battle_started",
+      "condition": "all 4 party members alive at battle start",
+      "implemented": false
+    },
+    {
+      "id": "warrior_spirit",
+      "trigger": "damage_dealt",
+      "condition": "cumulative damage >= 100 in one battle",
+      "implemented": false
+    },
+    {
+      "id": "iron_defense",
+      "trigger": "all_commands_submitted",
+      "condition": "all 4 party members chose Defend",
+      "implemented": false
+    },
+    {
+      "id": "healer_touch",
+      "trigger": "healing_done",
+      "condition": "target HP equals max_hp after heal",
+      "implemented": false
+    },
+    {
+      "id": "dark_knight_slayer",
+      "trigger": "enemy_defeated",
+      "condition": "enemy_name == 'Dark Knight'",
+      "implemented": false
+    },
+    {
+      "id": "flawless_battle",
+      "trigger": "battle_won",
+      "condition": "no party member took damage during battle",
+      "implemented": false
+    },
+    {
+      "id": "last_stand",
+      "trigger": "battle_won",
+      "condition": "exactly 1 party member alive at victory",
+      "implemented": false
+    },
+    {
+      "id": "speed_demon",
+      "trigger": "battle_won",
+      "condition": "rounds <= 3",
+      "implemented": false
+    },
+    {
+      "id": "fallen_hero",
+      "trigger": "battle_ended",
+      "condition": "result == BattleResult.DEFEAT, first time",
+      "implemented": false
+    }
+  ],
+  "persistence": {
+    "saveMethod": "Not implemented",
+    "savePath": "user://achievements.json",
+    "notes": "AchievementManager is a stub — signals are defined but unlock logic not yet wired"
+  }
+}

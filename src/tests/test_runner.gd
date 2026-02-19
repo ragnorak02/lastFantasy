@@ -110,11 +110,8 @@ func _test_action_dict_format() -> void:
 
 func _test_party_positions() -> void:
 	tests_total += 1
-	var positions: Array[Vector2] = [
-		Vector2(1400, 220), Vector2(1450, 380),
-		Vector2(1400, 540), Vector2(1450, 700)
-	]
-	if positions.size() == 4 and positions[0].x == 1400:
+	var positions := PartyGenerator.PARTY_POSITIONS
+	if positions.size() == 4 and positions[0].x == 1320 and positions[1].x == 1500:
 		tests_passed += 1
 		details.append({"name": "test_party_positions", "status": "passed"})
 	else:
@@ -122,11 +119,8 @@ func _test_party_positions() -> void:
 
 func _test_enemy_positions() -> void:
 	tests_total += 1
-	var positions: Array[Vector2] = [
-		Vector2(350, 280), Vector2(300, 440),
-		Vector2(350, 600), Vector2(300, 760)
-	]
-	if positions.size() == 4 and positions[0].x == 350:
+	var positions := EnemyGenerator.ENEMY_POSITIONS
+	if positions.size() == 4 and positions[0].x == 430 and positions[1].x == 250:
 		tests_passed += 1
 		details.append({"name": "test_enemy_positions", "status": "passed"})
 	else:

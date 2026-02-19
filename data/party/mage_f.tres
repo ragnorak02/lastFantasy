@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/character_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+character_name = "Mage"
+max_hp = 80
+max_mp = 50
+atk = 8
+def_stat = 6
+matk = 25
+mdef = 18
+agi = 12
+color = Color(0.3, 0.3, 0.9, 1)
+sprite_path = ""
+gender = "F"
+class_id = "mage"

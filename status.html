@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Fantasy — Status</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0810; color: #f0ead2; font-family: 'Segoe UI', sans-serif; padding: 24px; max-width: 960px; margin: 0 auto; }
+  h1 { color: #f0c850; font-size: 28px; margin-bottom: 4px; }
+  .subtitle { color: #8a8678; font-size: 14px; margin-bottom: 24px; }
+  .card { background: #14101e; border: 1px solid #f0c85033; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+  .card h2 { color: #f0c850; font-size: 18px; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1a1528; }
+  .stat-label { color: #8a8678; }
+  .stat-value { color: #f0ead2; font-weight: 600; }
+  .bar-bg { background: #1a1528; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { background: linear-gradient(90deg, #d4af37, #f0c850); height: 100%; border-radius: 5px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin: 2px; }
+  .badge-complete { background: #1a3a1a; color: #4ade80; border: 1px solid #4ade8044; }
+  .badge-partial { background: #3a3a1a; color: #facc15; border: 1px solid #facc1544; }
+  .badge-missing { background: #3a1a1a; color: #f87171; border: 1px solid #f8717144; }
+  .milestone { padding: 4px 0; }
+  .milestone::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .milestone-done::before { background: #4ade80; }
+  .milestone-todo::before { background: #3a1a1a; border: 1px solid #f8717144; }
+  .achievement { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #1a1528; }
+  .ach-name { color: #f0ead2; }
+  .ach-pts { color: #f0c850; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; color: #8a8678; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #1a1528; }
+  td { padding: 6px 0; border-bottom: 1px solid #1a152844; font-size: 14px; }
+  td:last-child { text-align: right; }
+</style>
+</head>
+<body>
+  <h1>Last Fantasy</h1>
+  <p class="subtitle">2D Turn-Based JRPG &bull; Godot 4.6 &bull; v0.2.0 &bull; Prototype</p>
+
+  <div class="card">
+    <h2>Progress</h2>
+    <div class="stat">
+      <span class="stat-label">Completion</span>
+      <span class="stat-value">50%</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" style="width: 50%"></div></div>
+    <div class="stat" style="margin-top:12px">
+      <span class="stat-label">Asset Stage</span>
+      <span class="stat-value">placeholder_v1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Phase</span>
+      <span class="stat-value">Phase 2 Complete — Game Flow + Overworld</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Features</h2>
+      <div><span class="badge badge-complete">Controller</span></div>
+      <div><span class="badge badge-partial">Achievements</span></div>
+      <div><span class="badge badge-partial">Tests</span></div>
+      <div><span class="badge badge-partial">VFX</span></div>
+      <div><span class="badge badge-missing">Save System</span></div>
+      <div><span class="badge badge-missing">Settings Menu</span></div>
+      <div><span class="badge badge-missing">Audio</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Milestones</h2>
+      <div class="milestone milestone-done">Core Gameplay Loop</div>
+      <div class="milestone milestone-done">First Graphics Pass</div>
+      <div class="milestone milestone-done">Controller Integration</div>
+      <div class="milestone milestone-todo">Vertical Slice</div>
+      <div class="milestone milestone-todo">Content Complete</div>
+      <div class="milestone milestone-todo">Production Ready</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tests (8 total)</h2>
+    <table>
+      <tr><th>Test</th><th>Status</th></tr>
+      <tr><td>test_enums_exist</td><td>-</td></tr>
+      <tr><td>test_character_data_loads</td><td>-</td></tr>
+      <tr><td>test_enemy_data_loads</td><td>-</td></tr>
+      <tr><td>test_ability_data_loads</td><td>-</td></tr>
+      <tr><td>test_damage_calculator</td><td>-</td></tr>
+      <tr><td>test_action_dict_format</td><td>-</td></tr>
+      <tr><td>test_party_positions</td><td>-</td></tr>
+      <tr><td>test_enemy_positions</td><td>-</td></tr>
+    </table>
+    <p style="color:#8a8678; font-size:13px; margin-top:8px;">Run <code>tests/run-tests.bat</code> to populate results</p>
+  </div>
+
+  <div class="card">
+    <h2>Achievements (10)</h2>
+    <div class="achievement"><span class="ach-name">First Victory</span><span class="ach-pts">10 pts</span></div>
+    <div class="achievement"><span class="ach-name">Full Party</span><span class="ach-pts">10 pts</span></div>
+    <div class="achievement"><span class="ach-name">Warrior Spirit</span><span class="ach-pts">15 pts</span></div>
+    <div class="achievement"><span class="ach-name">Iron Defense</span><span class="ach-pts">15 pts</span></div>
+    <div class="achievement"><span class="ach-name">Healer's Touch</span><span class="ach-pts">20 pts</span></div>
+    <div class="achievement"><span class="ach-name">Dark Knight Slayer</span><span class="ach-pts">30 pts</span></div>
+    <div class="achievement"><span class="ach-name">Flawless Battle</span><span class="ach-pts">25 pts</span></div>
+    <div class="achievement"><span class="ach-name">Last Stand</span><span class="ach-pts">25 pts</span></div>
+    <div class="achievement"><span class="ach-name">Speed Demon</span><span class="ach-pts">20 pts</span></div>
+    <div class="achievement"><span class="ach-name">Fallen Hero</span><span class="ach-pts">5 pts</span></div>
+    <div class="stat" style="margin-top:8px"><span class="stat-label">Total Available</span><span class="stat-value">175 pts</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Tech Stack</h2>
+    <div class="stat"><span class="stat-label">Engine</span><span class="stat-value">Godot 4.6</span></div>
+    <div class="stat"><span class="stat-label">Language</span><span class="stat-value">GDScript</span></div>
+    <div class="stat"><span class="stat-label">Graphics</span><span class="stat-value">2D (programmatic _draw())</span></div>
+    <div class="stat"><span class="stat-label">Renderer</span><span class="stat-value">gl_compatibility</span></div>
+    <div class="stat"><span class="stat-label">Resolution</span><span class="stat-value">1920×1080</span></div>
+  </div>
+</body>
+</html>

@@ -11,10 +11,6 @@ var is_processing: bool = false
 var active_stepping_unit: BattleUnit = null
 var current_executing_index: int = -1
 
-# Tactics tracking
-var tactics_remaining: int = 0
-const MAX_TACTICS_PER_ROUND: int = 3
-
 # Speed costs per action type (used when no AbilityData provides one)
 const SPEED_ATTACK: int = 10
 const SPEED_DEFEND: int = 0
@@ -22,10 +18,10 @@ const SPEED_MAGIC: int = 20
 const SPEED_SKILL: int = 15
 const SPEED_ITEM: int = 5
 
-# Tactic costs
-const HASTE_COST: int = 3
-const POWER_UP_COST: int = 4
-const SHIELD_COST: int = 3
+# Tactic costs (from shared tactical pool)
+const HASTE_MP_COST: int = 5
+const POWER_UP_AP_COST: int = 5
+const SHIELD_AP_COST: int = 4
 const HASTE_BONUS: int = 20
 
 func initialize(p_party: Array, p_enemies: Array) -> void:
@@ -46,6 +42,7 @@ func _start_round() -> void:
 	_set_phase(EnumsClass.BattlePhase.ROUND_START)
 	Events.round_started.emit(round_number)
 	Events.message_queued.emit("Round " + str(round_number))
+	GameManager.reset_tactical_resources()
 
 	# Enemies pre-commit their actions immediately — they appear in queue right away
 	enemy_actions.clear()
@@ -134,7 +131,6 @@ func _on_command_cancelled(_unit: Node) -> void:
 
 func _all_commands_ready() -> void:
 	Events.all_commands_submitted.emit()
-	tactics_remaining = MAX_TACTICS_PER_ROUND
 	_emit_queue_update()
 	_set_phase(EnumsClass.BattlePhase.TACTICS)
 	Events.show_tactics_menu.emit()
@@ -142,52 +138,36 @@ func _all_commands_ready() -> void:
 func _on_tactic_applied(tactic_name: String, target: Node) -> void:
 	if current_phase != EnumsClass.BattlePhase.TACTICS:
 		return
-	if tactics_remaining <= 0:
-		return
 
 	var unit: BattleUnit = target as BattleUnit
 	if unit == null or unit.is_dead:
 		return
 
-	var cost: int = 0
 	match tactic_name:
 		"Haste":
 			if unit.speed_bonus > 0:
 				return # Already hasted
-			cost = HASTE_COST
-			if unit.current_mp < cost:
+			if not GameManager.spend_tactical_mp(HASTE_MP_COST):
 				return
-			unit.use_mp(cost)
 			unit.apply_haste(HASTE_BONUS)
 			Events.message_queued.emit(unit.get_display_name() + " gains Haste!")
 		"Power Up":
 			if unit.is_powered_up:
 				return # Already powered up
-			cost = POWER_UP_COST
-			if unit.current_mp < cost:
+			if not GameManager.spend_tactical_ap(POWER_UP_AP_COST):
 				return
-			unit.use_mp(cost)
 			unit.apply_power_up()
 			Events.message_queued.emit(unit.get_display_name() + " is Powered Up!")
 		"Shield":
 			if unit.is_shielded:
 				return # Already shielded
-			cost = SHIELD_COST
-			if unit.current_mp < cost:
+			if not GameManager.spend_tactical_ap(SHIELD_AP_COST):
 				return
-			unit.use_mp(cost)
 			unit.apply_shield()
 			Events.message_queued.emit(unit.get_display_name() + " raises a Shield!")
 
-	tactics_remaining -= 1
 	_emit_queue_update()
-
 	Events.play_sfx.emit("tactic_apply")
-
-	if tactics_remaining <= 0:
-		# Auto-proceed when all tactics used
-		await get_tree().create_timer(0.3).timeout
-		_on_tactics_finished()
 
 func _on_tactics_finished() -> void:
 	if current_phase != EnumsClass.BattlePhase.TACTICS:
@@ -202,6 +182,7 @@ func _on_execute_cancelled() -> void:
 	# Clear any buffs applied this tactics phase
 	for member in party_members:
 		member.clear_buffs()
+	GameManager.reset_tactical_resources()
 	_start_command_select()
 
 func _get_speed_cost(action: Dictionary) -> int:

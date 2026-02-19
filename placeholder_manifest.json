@@ -1,0 +1,36 @@
+{
+  "pass": "graphics_v1",
+  "date": "2026-02-18",
+  "assets": [
+    {
+      "file": "src/ui/unit_sprite.gd",
+      "replaces": "ColorRect 72x96 in battle_unit.gd:44",
+      "swap_target": "Sprite2D + SpriteFrames for all 8 unit types",
+      "dimensions": "72x96"
+    },
+    {
+      "file": "assets/shaders/battle_sky.gdshader",
+      "replaces": "Flat ColorRect bg in battle_manager.gd:25",
+      "swap_target": "Hand-painted sky background texture",
+      "dimensions": "1920x1080"
+    },
+    {
+      "file": "assets/shaders/battle_ground.gdshader",
+      "replaces": "Flat ColorRect ground in battle_manager.gd:32",
+      "swap_target": "Painted ground tileset or texture",
+      "dimensions": "1920x330"
+    },
+    {
+      "file": "src/ui/target_selector.gd (enhanced _draw_arrow)",
+      "replaces": "Simple gold triangle in target_selector.gd:31",
+      "swap_target": "Animated arrow sprite/texture",
+      "dimensions": "24x20"
+    },
+    {
+      "file": "src/ui/queue_box.gd (portrait initials + circular dots)",
+      "replaces": "Flat ColorRect portraits + square buff dots",
+      "swap_target": "Mini portrait icons per unit",
+      "dimensions": "48x48 portraits, 10x10 dots"
+    }
+  ]
+}

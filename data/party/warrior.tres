@@ -14,3 +14,5 @@ mdef = 8
 agi = 10
 color = Color(0.8, 0.2, 0.2, 1)
 sprite_path = ""
+gender = "M"
+class_id = "warrior"

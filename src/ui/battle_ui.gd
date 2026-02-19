@@ -46,9 +46,9 @@ func _build_ui() -> void:
 	add_child(target_selector)
 	target_selector.initialize(enemies, party_members)
 
-	# Tactics menu — center-left
+	# Tactics menu — bottom-right near command menu area
 	tactics_menu = TacticsMenu.new()
-	tactics_menu.position = Vector2(700, 350)
+	tactics_menu.position = Vector2(1350, 650)
 	add_child(tactics_menu)
 	tactics_menu.initialize(party_members, enemies)
 

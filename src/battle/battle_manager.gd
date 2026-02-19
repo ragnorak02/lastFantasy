@@ -21,26 +21,38 @@ func _ready() -> void:
 	turn_manager.start_battle()
 
 func _setup_background() -> void:
-	# Dark background on BGLayer (behind everything)
+	# Sky with gradient + twinkling stars shader
 	var bg := ColorRect.new()
-	bg.color = Color(0.06, 0.05, 0.12, 1.0)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.size = Vector2(1920, 1080)
+	var sky_shader := load("res://assets/shaders/battle_sky.gdshader")
+	if sky_shader:
+		var sky_mat := ShaderMaterial.new()
+		sky_mat.shader = sky_shader
+		bg.material = sky_mat
+	else:
+		bg.color = Color(0.06, 0.05, 0.12, 1.0)
 	bg_layer.add_child(bg)
 
-	# Ground area
+	# Ground with subtle texture shader
 	var ground := ColorRect.new()
-	ground.color = Color(0.12, 0.1, 0.18, 1.0)
 	ground.position = Vector2(0, 750)
 	ground.size = Vector2(1920, 330)
 	ground.z_index = -5
+	var ground_shader := load("res://assets/shaders/battle_ground.gdshader")
+	if ground_shader:
+		var ground_mat := ShaderMaterial.new()
+		ground_mat.shader = ground_shader
+		ground.material = ground_mat
+	else:
+		ground.color = Color(0.12, 0.1, 0.18, 1.0)
 	unit_container.add_child(ground)
 
-	# Subtle horizon line
+	# Horizon glow (soft gradient instead of hard line)
 	var horizon := ColorRect.new()
-	horizon.color = Color(0.18, 0.15, 0.25, 0.6)
-	horizon.position = Vector2(0, 745)
-	horizon.size = Vector2(1920, 3)
+	horizon.color = Color(0.2, 0.15, 0.3, 0.25)
+	horizon.position = Vector2(0, 738)
+	horizon.size = Vector2(1920, 16)
 	horizon.z_index = -4
 	unit_container.add_child(horizon)
 

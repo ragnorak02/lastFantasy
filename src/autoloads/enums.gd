@@ -38,3 +38,22 @@ enum BattleResult {
 	DEFEAT,
 	FLEE
 }
+
+enum GameScene {
+	SPLASH,
+	MAIN_MENU,
+	PARTY_CREATION,
+	OVERWORLD,
+	BATTLE
+}
+
+enum TileType {
+	GRASS,
+	DIRT,
+	WATER,
+	TREE,
+	MOUNTAIN,
+	TOWN,
+	CAVE,
+	BRIDGE
+}

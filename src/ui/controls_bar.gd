@@ -80,4 +80,5 @@ func _update_text() -> void:
 		kb = "Waiting..."
 		gp = "Waiting..."
 
-	controls_label.text = "KB/M: " + kb + "        Controller: " + gp
+	var speed_hint := "  [2x]" if InputManager.battle_speed_2x else ""
+	controls_label.text = "KB/M: " + kb + "        Controller: " + gp + "    (RT) Speed" + speed_hint

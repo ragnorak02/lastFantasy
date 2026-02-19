@@ -8,7 +8,7 @@ config_version=5
 
 config/name="Last Fantasy"
 config/description="2D Turn-Based JRPG Battle Prototype (FF6-style)"
-run/main_scene="res://src/scenes/battle_scene.tscn"
+run/main_scene="res://src/scenes/splash_scene.tscn"
 config/features=PackedStringArray("4.6")
 config/icon="res://icon.svg"
 

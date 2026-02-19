@@ -2,10 +2,10 @@ class_name PartyGenerator
 extends RefCounted
 
 const PARTY_POSITIONS: Array[Vector2] = [
-	Vector2(1400, 220),
-	Vector2(1450, 380),
-	Vector2(1400, 540),
-	Vector2(1450, 700)
+	Vector2(1320, 220),
+	Vector2(1500, 380),
+	Vector2(1320, 540),
+	Vector2(1500, 700)
 ]
 
 static func create_default_party(parent: Node) -> Array[PartyMember]:

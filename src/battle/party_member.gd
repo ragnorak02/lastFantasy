@@ -20,4 +20,7 @@ func initialize(data: CharacterData, index: int) -> void:
 	unit_side = EnumsClass.UnitSide.PARTY
 	# Magic user = matk > atk (Mage, Healer get blue MP; Warrior, Thief get red AP)
 	is_magic_user = data.matk > data.atk
-	setup_visuals(data.color, data.character_name)
+	var sprite_name: String = data.class_id if data.class_id != "" else data.character_name
+	if data.gender == "F" and data.class_id != "":
+		sprite_name += "_f"
+	setup_visuals(data.color, data.character_name, sprite_name)

@@ -11,3 +11,5 @@ extends Resource
 @export var agi: int = 10
 @export var color: Color = Color.WHITE
 @export var sprite_path: String = ""
+@export var gender: String = "M"
+@export var class_id: String = ""

@@ -9,7 +9,7 @@ var is_active: bool = false
 var arrow: Control = null
 var current_unit: BattleUnit = null
 
-const ARROW_SIZE: Vector2 = Vector2(20, 16)
+const ARROW_SIZE: Vector2 = Vector2(24, 20)
 const PULSE_SPEED: float = 3.0
 
 func initialize(p_enemies: Array, p_party: Array) -> void:
@@ -29,13 +29,32 @@ func _build_arrow() -> void:
 	add_child(arrow)
 
 func _draw_arrow() -> void:
-	# Gold downward-pointing triangle
+	var gld := Color(0.94, 0.78, 0.31)
+	var cx := ARROW_SIZE.x / 2
+
+	# Glow behind (larger, semi-transparent)
+	var glow_pts := PackedVector2Array([
+		Vector2(-4, -4),
+		Vector2(ARROW_SIZE.x + 4, -4),
+		Vector2(cx, ARROW_SIZE.y + 5)
+	])
+	arrow.draw_colored_polygon(glow_pts, Color(0.94, 0.78, 0.31, 0.2))
+
+	# Main arrow
 	var points := PackedVector2Array([
 		Vector2(0, 0),
 		Vector2(ARROW_SIZE.x, 0),
-		Vector2(ARROW_SIZE.x / 2, ARROW_SIZE.y)
+		Vector2(cx, ARROW_SIZE.y)
 	])
-	arrow.draw_colored_polygon(points, Color(0.94, 0.78, 0.31))
+	arrow.draw_colored_polygon(points, gld)
+
+	# Inner highlight
+	var inner := PackedVector2Array([
+		Vector2(cx - 4, 3),
+		Vector2(cx + 4, 3),
+		Vector2(cx, ARROW_SIZE.y - 5)
+	])
+	arrow.draw_colored_polygon(inner, gld.lightened(0.3))
 
 func _on_show(side: int, unit: Node) -> void:
 	current_unit = unit as BattleUnit

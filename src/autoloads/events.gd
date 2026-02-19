@@ -49,6 +49,7 @@ signal hide_tactics_menu()
 signal tactic_applied(tactic_name: String, target: Node)
 signal tactics_finished()
 signal execute_cancelled()
+signal tactical_resources_changed(mp: int, max_mp: int, ap: int, max_ap: int)
 
 # === Audio ===
 signal play_sfx(sfx_name: String)
@@ -59,3 +60,9 @@ signal stop_music()
 signal achievement_unlocked(achievement_id: String)
 signal enemy_defeated(enemy_name: String)
 signal battle_won(rounds: int)
+
+# === Scene / Overworld ===
+signal scene_transition_requested(scene_path: String)
+signal return_to_overworld()
+signal player_moved(tile_pos: Vector2i)
+signal encounter_triggered(encounter_data: Array)

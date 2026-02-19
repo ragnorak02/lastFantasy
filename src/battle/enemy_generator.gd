@@ -2,10 +2,10 @@ class_name EnemyGenerator
 extends RefCounted
 
 const ENEMY_POSITIONS: Array[Vector2] = [
-	Vector2(350, 280),
-	Vector2(300, 440),
-	Vector2(350, 600),
-	Vector2(300, 760)
+	Vector2(430, 280),
+	Vector2(250, 440),
+	Vector2(430, 600),
+	Vector2(250, 760)
 ]
 
 static func create_default_encounter(parent: Node) -> Array[EnemyUnit]:

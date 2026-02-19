@@ -22,7 +22,8 @@ var is_powered_up: bool = false
 var is_shielded: bool = false
 var speed_bonus: int = 0
 
-var sprite_rect: ColorRect = null
+var sprite_rect: Node2D = null  # UnitSprite instance
+var unit_color: Color = Color.WHITE
 var name_label: Label = null
 
 # Overhead bars
@@ -39,24 +40,16 @@ const BAR_WIDTH: float = 76.0
 const HP_BAR_HEIGHT: float = 8.0
 const RES_BAR_HEIGHT: float = 6.0
 
-func setup_visuals(unit_color: Color, display_name: String) -> void:
-	# === Character sprite (colored rect placeholder) ===
-	sprite_rect = ColorRect.new()
-	sprite_rect.custom_minimum_size = Vector2(72, 96)
-	sprite_rect.size = Vector2(72, 96)
-	sprite_rect.color = unit_color
-	sprite_rect.position = Vector2(-36, -96)
-	add_child(sprite_rect)
+func setup_visuals(p_unit_color: Color, display_name: String, sprite_type_override: String = "") -> void:
+	unit_color = p_unit_color
 
-	# Border outline
-	var border := ReferenceRect.new()
-	border.custom_minimum_size = Vector2(72, 96)
-	border.size = Vector2(72, 96)
-	border.position = Vector2(-36, -96)
-	border.border_color = Color(0.94, 0.78, 0.31, 0.5)
-	border.border_width = 2.0
-	border.editor_only = false
-	add_child(border)
+	# === Character sprite (programmatic _draw() art) ===
+	var stype: String = sprite_type_override if sprite_type_override != "" else display_name
+	var sprite := UnitSprite.new()
+	sprite.setup(p_unit_color, stype, unit_side)
+	sprite.position = Vector2(-36, -96)
+	add_child(sprite)
+	sprite_rect = sprite
 
 	# === Name label above bars ===
 	name_label = Label.new()
