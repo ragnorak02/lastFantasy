@@ -7,9 +7,14 @@ var tile_pos: Vector2i = Vector2i.ZERO
 var is_moving: bool = false
 var step_count: int = 0
 var sprite: OverworldCharacterSprite = null
+var movement_enabled: bool = true
 
 const MOVE_SPEED := 160.0 # pixels per second
 const TILE_SIZE := 32
+
+func _ready() -> void:
+	Events.menu_opened.connect(func() -> void: movement_enabled = false)
+	Events.menu_closed.connect(func() -> void: movement_enabled = true)
 
 func setup(start_tile: Vector2i, color: Color) -> void:
 	tile_pos = start_tile
@@ -19,7 +24,9 @@ func setup(start_tile: Vector2i, color: Color) -> void:
 	sprite.position = Vector2(4, 0) # Center in tile
 	add_child(sprite)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	if not movement_enabled:
+		return
 	if is_moving:
 		return
 

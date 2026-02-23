@@ -1,13 +1,13 @@
-extends SceneTree
+extends Node
 
 # Headless test runner for Studio OS integration.
-# Run via: Godot --headless --script res://src/tests/test_runner.gd
+# Run via: Godot --headless --scene res://src/tests/test_runner.tscn
 
 var tests_total: int = 0
 var tests_passed: int = 0
 var details: Array = []
 
-func _init() -> void:
+func _ready() -> void:
 	_run_tests()
 	var result := {
 		"gameId": "lastFantasy",
@@ -17,7 +17,7 @@ func _init() -> void:
 		"details": details
 	}
 	print(JSON.stringify(result))
-	quit()
+	get_tree().quit()
 
 func _run_tests() -> void:
 	_test_enums_exist()

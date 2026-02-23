@@ -79,6 +79,12 @@ func _setup_encounter_system() -> void:
 	add_child(encounter_system)
 
 func _setup_ui() -> void:
+	# Party status menu (CanvasLayer built-in, layer 20)
+	var OverworldMenuScript := preload("res://src/ui/overworld_menu.gd")
+	var menu := OverworldMenuScript.new()
+	menu.name = "OverworldMenu"
+	add_child(menu)
+
 	var ui_layer := CanvasLayer.new()
 	ui_layer.layer = 10
 	add_child(ui_layer)
@@ -112,7 +118,7 @@ func _setup_ui() -> void:
 	info_panel.add_child(step_label)
 
 	var controls := Label.new()
-	controls.text = "Arrow keys: Move  |  Walk on grass for encounters"
+	controls.text = "Move: D-Pad  |  Menu: Start/Esc  |  Walk on grass for encounters"
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.position = Vector2(660, 1040)
 	controls.custom_minimum_size = Vector2(600, 30)

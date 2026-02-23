@@ -61,6 +61,10 @@ signal achievement_unlocked(achievement_id: String)
 signal enemy_defeated(enemy_name: String)
 signal battle_won(rounds: int)
 
+# === Menu ===
+signal menu_opened()
+signal menu_closed()
+
 # === Scene / Overworld ===
 signal scene_transition_requested(scene_path: String)
 signal return_to_overworld()

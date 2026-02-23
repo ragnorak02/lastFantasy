@@ -133,8 +133,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move_selection(1)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
-		_confirm_selection()
 		get_viewport().set_input_as_handled()
+		_confirm_selection()
 
 func _move_selection(dir: int) -> void:
 	var start := selected_index
