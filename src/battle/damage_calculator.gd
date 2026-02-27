@@ -10,6 +10,7 @@ static func calculate_physical(attacker: BattleUnit, target: BattleUnit) -> int:
 	if attacker.is_powered_up:
 		final_dmg *= 2
 		attacker.is_powered_up = false
+	GameLogger.log_damage("Physical: %s→%s base=%d var=%d final=%d" % [attacker.get_display_name(), target.get_display_name(), base, variance, final_dmg])
 	return final_dmg
 
 static func calculate_magic(attacker: BattleUnit, target: BattleUnit, power: int) -> int:
@@ -21,6 +22,7 @@ static func calculate_magic(attacker: BattleUnit, target: BattleUnit, power: int
 	if attacker.is_powered_up:
 		final_dmg *= 2
 		attacker.is_powered_up = false
+	GameLogger.log_damage("Magic: %s→%s power=%d base=%d final=%d" % [attacker.get_display_name(), target.get_display_name(), power, base, final_dmg])
 	return final_dmg
 
 static func calculate_skill(attacker: BattleUnit, target: BattleUnit, power: int) -> int:

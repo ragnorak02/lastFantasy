@@ -102,6 +102,17 @@ func _ready() -> void:
 
 	_update_selection()
 
+	# Version label — bottom-right
+	var version_label := Label.new()
+	version_label.text = "v" + GameManager.GAME_VERSION
+	version_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	version_label.set_anchors_preset(PRESET_BOTTOM_RIGHT)
+	version_label.position = Vector2(-120, -40)
+	version_label.custom_minimum_size = Vector2(100, 24)
+	version_label.add_theme_font_size_override("font_size", 14)
+	version_label.add_theme_color_override("font_color", Color(0.5, 0.48, 0.42))
+	add_child(version_label)
+
 	# Arrow indicator
 	var arrow := Label.new()
 	arrow.name = "Arrow"

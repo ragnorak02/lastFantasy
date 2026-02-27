@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "gameId": "lastfantasy",
   "title": "Last Fantasy",
-  "lastUpdated": "2026-02-18T00:00:00Z",
+  "lastUpdated": "2026-02-26T00:00:00Z",
   "health": {
-    "progressPercent": 50,
+    "progressPercent": 48,
     "buildVersion": "0.2.0",
     "assetStage": "placeholder_v1"
   },
@@ -21,7 +21,8 @@
     "saveSystem": "missing",
     "settingsMenu": "missing",
     "audio": "missing",
-    "vfx": "partial"
+    "vfx": "partial",
+    "magicSystem": "complete"
   },
   "milestones": {
     "firstGraphicsPass": true,
@@ -33,9 +34,9 @@
   },
   "testing": {
     "testCommand": "tests/run-tests.bat",
-    "lastRunAt": null,
-    "status": "unknown",
-    "notes": "Partial test coverage for battle system"
+    "lastRunAt": "2026-02-26T00:00:00Z",
+    "status": "passed",
+    "notes": "11/11 tests passing — battle, magic, class abilities"
   },
   "links": {
     "repo": null,

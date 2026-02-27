@@ -45,6 +45,10 @@ static func _tile_at(x: int, y: int) -> int:
 	if x <= 1 or x >= 58:
 		return M
 
+	# Cave in mountains — must check before mountain range
+	if y == 4 and x == 30:
+		return C
+
 	# Mountain range across top (rows 3-5, with gaps)
 	if y >= 3 and y <= 5:
 		if x >= 2 and x <= 8:
@@ -59,10 +63,6 @@ static func _tile_at(x: int, y: int) -> int:
 			return M
 		if x >= 52 and x <= 57:
 			return M
-
-	# Cave in mountains (top area)
-	if y == 4 and x == 30:
-		return C
 
 	# Start town (around 10, 20)
 	if y >= 18 and y <= 22 and x >= 8 and x <= 12:
@@ -150,11 +150,11 @@ static func get_tile(x: int, y: int) -> int:
 
 static func is_walkable(x: int, y: int) -> bool:
 	var tile := get_tile(x, y)
-	return tile != EnumsClass.TileType.WATER and tile != EnumsClass.TileType.TREE and tile != EnumsClass.TileType.MOUNTAIN
+	return tile != EnumsClass.TileType.WATER and tile != EnumsClass.TileType.TREE and tile != EnumsClass.TileType.MOUNTAIN and tile != EnumsClass.TileType.CAVE
 
 static func is_encounter_tile(x: int, y: int) -> bool:
 	var tile := get_tile(x, y)
-	return tile == EnumsClass.TileType.GRASS
+	return tile == EnumsClass.TileType.GRASS or tile == EnumsClass.TileType.DIRT
 
 static func get_start_position() -> Vector2i:
 	return Vector2i(10, 21) # Just south of start town

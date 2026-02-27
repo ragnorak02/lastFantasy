@@ -3,7 +3,7 @@ extends Node
 enum InputMethod { KEYBOARD, CONTROLLER }
 
 var current_method: InputMethod = InputMethod.KEYBOARD
-var battle_speed_2x: bool = false
+var battle_speed_4x: bool = false
 var _rt_was_pressed: bool = false
 
 func _input(event: InputEvent) -> void:
@@ -28,9 +28,9 @@ func _input(event: InputEvent) -> void:
 			_rt_was_pressed = false
 
 func _toggle_battle_speed() -> void:
-	battle_speed_2x = not battle_speed_2x
-	Engine.time_scale = 2.0 if battle_speed_2x else 1.0
-	Events.message_queued.emit("Battle Speed: " + ("2x" if battle_speed_2x else "1x"))
+	battle_speed_4x = not battle_speed_4x
+	Engine.time_scale = 4.0 if battle_speed_4x else 1.0
+	Events.message_queued.emit("Battle Speed: " + ("4x" if battle_speed_4x else "1x"))
 
 func is_controller() -> bool:
 	return current_method == InputMethod.CONTROLLER

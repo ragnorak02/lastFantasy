@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/ability_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_name = "Dissonance"
+action_type = 2
+target_type = 0
+mp_cost = 8
+power = 28
+speed_cost = 20
+description = "A discordant blast of sound."

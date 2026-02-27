@@ -13,3 +13,4 @@ extends Resource
 @export var sprite_path: String = ""
 @export var gender: String = "M"
 @export var class_id: String = ""
+@export var abilities: Array[Resource] = []

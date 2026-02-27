@@ -51,7 +51,16 @@ enum GameScene {
 	MAIN_MENU,
 	PARTY_CREATION,
 	OVERWORLD,
-	BATTLE
+	BATTLE,
+	TOWN
+}
+
+enum TownTileType {
+	FLOOR,
+	WALL,
+	EXIT,
+	COUNTER,
+	DECORATION
 }
 
 enum TileType {

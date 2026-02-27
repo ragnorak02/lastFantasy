@@ -8,7 +8,7 @@ config_version=5
 
 config/name="Last Fantasy"
 config/description="2D Turn-Based JRPG Battle Prototype (FF6-style)"
-run/main_scene="res://src/scenes/splash_scene.tscn"
+run/main_scene="res://src/scenes/overworld_scene.tscn"
 config/features=PackedStringArray("4.6")
 config/icon="res://icon.svg"
 
@@ -20,6 +20,7 @@ GameManager="*res://src/autoloads/game_manager.gd"
 InputManager="*res://src/autoloads/input_manager.gd"
 AudioManager="*res://src/autoloads/audio_manager.gd"
 AchievementManager="*res://src/autoloads/achievement_manager.gd"
+GameLogger="*res://src/autoloads/logger.gd"
 
 [display]
 

@@ -1,5 +1,7 @@
 extends Node
 
+const GAME_VERSION := "0.2.0"
+
 var party_data: Array = [] # Array of CharacterData resources
 var current_encounter: Array = [] # Array of EnemyData resources
 var battle_result: int = EnumsClass.BattleResult.NONE
@@ -7,6 +9,9 @@ var total_battles: int = 0
 var total_victories: int = 0
 var overworld_player_position: Vector2 = Vector2.ZERO
 var game_started: bool = false
+var current_town_id: String = ""
+var is_in_town: bool = false
+var town_player_position: Vector2i = Vector2i.ZERO
 
 # Shared tactical resource pool (used during Tactics phase)
 var tactical_mp: int = 15
@@ -54,6 +59,23 @@ func initialize_new_game() -> void:
 func return_to_overworld() -> void:
 	current_encounter.clear()
 	battle_result = EnumsClass.BattleResult.NONE
+	is_in_town = false
+	current_town_id = ""
+	get_tree().change_scene_to_file("res://src/scenes/overworld_scene.tscn")
+
+func enter_town(town_id: String) -> void:
+	current_town_id = town_id
+	is_in_town = true
+	town_player_position = Vector2i.ZERO
+	Events.town_entered.emit(town_id)
+	get_tree().change_scene_to_file("res://src/scenes/town_scene.tscn")
+
+func return_to_overworld_from_town() -> void:
+	var exited_id := current_town_id
+	is_in_town = false
+	current_town_id = ""
+	town_player_position = Vector2i.ZERO
+	Events.town_exited.emit(exited_id)
 	get_tree().change_scene_to_file("res://src/scenes/overworld_scene.tscn")
 
 func _on_battle_ended(result: int) -> void:

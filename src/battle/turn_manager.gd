@@ -34,6 +34,7 @@ func initialize(p_party: Array, p_enemies: Array) -> void:
 	Events.execute_cancelled.connect(_on_execute_cancelled)
 
 func start_battle() -> void:
+	GameLogger.log_battle("Battle started — %d party vs %d enemies" % [party_members.size(), enemies.size()])
 	Events.battle_started.emit()
 	_start_round()
 
@@ -249,6 +250,7 @@ func _start_commit() -> void:
 		_emit_queue_update()
 		Events.queue_highlight.emit(action["user"])
 		Events.action_started.emit(action)
+		GameLogger.log_turns("%s executes %s" % [action["user"].get_display_name(), EnumsClass.ActionType.keys()[action["type"]]])
 		await _execute_action(action)
 		Events.action_finished.emit(action)
 
@@ -287,10 +289,24 @@ func _execute_action(action: Dictionary) -> void:
 			var target: BattleUnit = action["target"]
 			var ability: AbilityData = action["ability"]
 			if ability and user.use_mp(ability.mp_cost):
-				var damage := DamageCalculator.calculate_magic(user, target, ability.power)
-				var actual := target.take_damage(damage)
-				Events.damage_dealt.emit(target, actual, false)
-				Events.message_queued.emit(user.get_display_name() + " casts " + ability.ability_name + "! " + str(actual) + " damage!")
+				if ability.target_type == EnumsClass.TargetSide.SELF and ability.power == 0:
+					# Barrier-type: apply shield to caster
+					user.apply_shield()
+					Events.message_queued.emit(user.get_display_name() + " casts " + ability.ability_name + "! Shield raised!")
+					GameLogger.log_battle("%s casts %s → shield applied" % [user.get_display_name(), ability.ability_name])
+				elif ability.target_type == EnumsClass.TargetSide.ALLY:
+					# Healing spell
+					var heal_power := DamageCalculator.calculate_magic(user, target, ability.power)
+					var actual := target.heal(heal_power)
+					Events.healing_done.emit(target, actual)
+					Events.message_queued.emit(user.get_display_name() + " casts " + ability.ability_name + "! " + target.get_display_name() + " recovers " + str(actual) + " HP!")
+					GameLogger.log_battle("%s casts %s → %s healed %d HP" % [user.get_display_name(), ability.ability_name, target.get_display_name(), actual])
+				else:
+					# Damage spell (ENEMY target)
+					var damage := DamageCalculator.calculate_magic(user, target, ability.power)
+					var actual := target.take_damage(damage)
+					Events.damage_dealt.emit(target, actual, false)
+					Events.message_queued.emit(user.get_display_name() + " casts " + ability.ability_name + "! " + str(actual) + " damage!")
 			else:
 				Events.message_queued.emit(user.get_display_name() + " lacks MP!")
 			await get_tree().create_timer(0.4).timeout
@@ -312,6 +328,18 @@ func _execute_action(action: Dictionary) -> void:
 
 func _find_retarget(action: Dictionary) -> BattleUnit:
 	var user: BattleUnit = action["user"]
+	# Check if this is a self-targeted ability — no retarget needed
+	var ability = action.get("ability")
+	if ability is AbilityData and ability.target_type == EnumsClass.TargetSide.SELF:
+		return user if not user.is_dead else null
+	# Check if this is an ally-targeted ability — retarget to another ally
+	if ability is AbilityData and ability.target_type == EnumsClass.TargetSide.ALLY:
+		var pool: Array = party_members if user.unit_side == EnumsClass.UnitSide.PARTY else enemies
+		var alive := pool.filter(func(u: BattleUnit) -> bool: return not u.is_dead)
+		if alive.is_empty():
+			return null
+		return alive[randi() % alive.size()]
+	# Default: retarget to opposite side
 	var pool: Array = []
 	if user.unit_side == EnumsClass.UnitSide.PARTY:
 		pool = enemies
@@ -362,4 +390,5 @@ func _check_battle_end() -> bool:
 
 func _set_phase(phase: int) -> void:
 	current_phase = phase
+	GameLogger.log_turns("Phase → %s" % EnumsClass.BattlePhase.keys()[phase])
 	Events.phase_changed.emit(phase)

@@ -70,3 +70,12 @@ signal scene_transition_requested(scene_path: String)
 signal return_to_overworld()
 signal player_moved(tile_pos: Vector2i)
 signal encounter_triggered(encounter_data: Array)
+
+# === Town ===
+signal town_entered(town_id: String)
+signal town_exited(town_id: String)
+signal npc_interaction_started(npc_data: Dictionary)
+signal npc_interaction_ended()
+signal dialogue_advanced()
+signal town_entry_prompt_show(town_name: String)
+signal town_entry_prompt_hide()

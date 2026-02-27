@@ -37,12 +37,16 @@ func _on_player_moved(tile_pos: Vector2i) -> void:
 		return
 
 	steps_since_encounter += 1
+	if EnumsClass.DEBUG_ENCOUNTERS:
+		print("[ENCOUNTERS] Step %d/%d at tile (%d,%d)" % [steps_since_encounter, encounter_threshold, tile_pos.x, tile_pos.y])
 	if steps_since_encounter >= encounter_threshold:
 		_trigger_encounter()
 
 func _trigger_encounter() -> void:
 	is_transitioning = true
 
+	if EnumsClass.DEBUG_ENCOUNTERS:
+		print("[ENCOUNTERS] Encounter triggered after %d steps (threshold %d)" % [steps_since_encounter, encounter_threshold])
 	# Pick random encounter
 	var table_index := rng.randi_range(0, ENCOUNTER_TABLES.size() - 1)
 	var enemy_paths: Array = ENCOUNTER_TABLES[table_index]

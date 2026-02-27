@@ -80,7 +80,7 @@ Core Pillars:
 # Architecture Summary
 
 Autoload order:
-Enums → Events → GameManager → InputManager → AudioManager → AchievementManager
+Enums → Events → GameManager → InputManager → AudioManager → AchievementManager → Logger
 
 Battle flow:
 ROUND_START → COMMAND_SELECT → TACTICS → COMMIT → ROUND_END
@@ -109,8 +109,8 @@ AMARIS STANDARD — 85 Checkpoints
 - [x] 6. Battle scene boots
 - [x] 7. Overworld scene boots
 - [x] 8. Splash + menu flow works
-- [ ] 9. Version visible in UI
-- [ ] 10. Logging standardization
+- [x] 9. Version visible in UI
+- [x] 10. Logging standardization
 
 ---
 
@@ -124,7 +124,7 @@ AMARIS STANDARD — 85 Checkpoints
 - [x] 16. Defend logic
 - [x] 17. Buff logic (Haste/Power/Shield)
 - [x] 18. Dead-target retargeting
-- [ ] 19. Magic system implemented
+- [x] 19. Magic system implemented
 - [ ] 20. Skill system implemented
 
 ---
@@ -154,7 +154,7 @@ AMARIS STANDARD — 85 Checkpoints
 - [x] 36. Encounter tables
 - [x] 37. Flash transition
 - [x] 38. Battle return flow
-- [ ] 39. Town interiors
+- [x] 39. Town interiors
 - [ ] 40. Cave/dungeon exploration
 
 ---
@@ -295,7 +295,7 @@ Next Milestone:
 
 # Known Gaps
 
-- Magic/Skill system incomplete
+- Skill system incomplete
 - Item system missing
 - Save/load missing
 - Achievement hooks missing

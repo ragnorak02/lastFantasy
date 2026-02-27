@@ -8,6 +8,17 @@ var camera: Camera2D = null
 var encounter_system: Node = null
 
 func _ready() -> void:
+	# Auto-populate default party for quick start
+	if GameManager.party_data.is_empty():
+		var default_party: Array = [
+			load("res://data/party/warrior_m.tres"),
+			load("res://data/party/mage_f.tres"),
+			load("res://data/party/healer_f.tres"),
+			load("res://data/party/thief_m.tres"),
+		]
+		GameManager.set_party(default_party)
+	if not GameManager.game_started:
+		GameManager.initialize_new_game()
 	_build_map()
 	_spawn_player()
 	_setup_camera()
@@ -118,7 +129,7 @@ func _setup_ui() -> void:
 	info_panel.add_child(step_label)
 
 	var controls := Label.new()
-	controls.text = "Move: D-Pad  |  Menu: Start/Esc  |  Walk on grass for encounters"
+	controls.text = "Move: D-Pad  |  Menu: Start/Esc"
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.position = Vector2(660, 1040)
 	controls.custom_minimum_size = Vector2(600, 30)
@@ -129,3 +140,9 @@ func _setup_ui() -> void:
 	Events.player_moved.connect(func(_tile_pos: Vector2i) -> void:
 		step_label.text = "Steps: %d" % player.step_count
 	)
+
+	# Town entry prompt
+	var TownEntryPromptScript := preload("res://src/ui/town_entry_prompt.gd")
+	var entry_prompt := TownEntryPromptScript.new()
+	entry_prompt.name = "TownEntryPrompt"
+	add_child(entry_prompt)
